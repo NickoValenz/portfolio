@@ -1,73 +1,15 @@
-# React + TypeScript + Vite
+# Nicolás Valenzuela Campusano — Portfolio (NicoVal.dev)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portafolio profesional de **Ingeniería en Informática**, diseñado con una estética minimalista inspirada en **Bun.com** (`#0D0A0C` charcoal, acentos `#FF2E97` & `#FCD34D`, tipografía `Archivo` + `JetBrains Mono`).
 
-Currently, two official plugins are available:
+## Características Principales
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **Toggle Modo Oscuro / Claro (`Dark` / `Light`)**: Sistema de temas basado en variables CSS sin conflictos de contraste y persistente en `localStorage`.
+- **Internacionalización (`ES` / `EN`)**: Cambio instantáneo entre Español e Inglés en toda la aplicación.
+- **Experiencia Profesional**: Práctica profesional de Ingeniero en Informática en la **Ilustre Municipalidad de Tierra Amarilla** creando la aplicación web interna de inventario tecnológico municipal con datos recopilados presencialmente en terreno.
+- **Stack Tecnológico**: Énfasis en **Firebase**, **Google Cloud Platform (GCP)**, **React**, **TypeScript**, **Python**, **Django**, **Supabase**, **Linux** y **Hardware / GPUs**.
+- **Certificaciones Oficiales Verificables**:
+  - [Inglés C1 Avanzado — EF SET](https://cert.efset.org/es/LUNdRY)
+  - [Python Essentials 2 — Cisco / Credly](https://www.credly.com/badges/8fc930f4-6599-44fc-bd05-f48bb4f4516d/linked_in_profile)
+  - [AI Leadership — OpenAI Academy](https://oaiacademy.credential.net/c9780ec6-c74e-4b14-ad2c-f80ce00e7ce9#acc.PNRTLbiX)
+  - [AI Foundations — OpenAI Academy](https://academy.openai.com/home/certificate/1v5z2nhgg8)

@@ -1,31 +1,122 @@
-import { Container, Nav, Navbar, Button } from 'react-bootstrap';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { Container, Nav, Navbar } from 'react-bootstrap';
+import { FaGithub, FaLinkedin, FaMoon, FaSun, FaGlobe, FaFilePdf } from 'react-icons/fa';
+import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 
 export function NavBar() {
-    return (
-        <Navbar expand="lg" variant="dark" className="py-3 sticky-top glass-nav">
-            <Container>
-                <Navbar.Brand href="#" className="fw-bold fs-3">
-                    NickoVal<span className="text-primary">.dev</span>
-                </Navbar.Brand>
-                <Navbar.Toggle aria-controls="basic-navbar-nav" />
-                <Navbar.Collapse id="basic-navbar-nav">
-                    <Nav className="ms-auto align-items-center">
-                        <Nav.Link href="#home" className="mx-2">Inicio</Nav.Link>
-                        <Nav.Link href="#about" className="mx-2">Sobre Mí</Nav.Link>
-                        <Nav.Link href="#projects" className="mx-2">Proyectos</Nav.Link>
-                        <Nav.Link href="#contact" className="mx-2">Contacto</Nav.Link>
-                        <Nav.Link href="/CV_Nicolas_Valenzuela.pdf" target="_blank" className="mx-2 fw-bold text-primary">CV</Nav.Link>
+    const { theme, toggleTheme } = useTheme();
+    const { lang, toggleLang, t } = useLanguage();
 
-                        <div className="d-flex ms-lg-3 gap-2">
-                            <Button variant="outline-light" size="sm" className="rounded-circle p-0 d-flex align-items-center justify-content-center" style={{ width: 38, height: 38 }} href="https://github.com/NickoValenz" target="_blank">
-                                <FaGithub size={18} />
-                            </Button>
-                            <Button variant="outline-light" size="sm" className="rounded-circle p-0 d-flex align-items-center justify-content-center" style={{ width: 38, height: 38 }} href="https://www.linkedin.com/in/nicolas-v-997347245?trk=contact-info" target="_blank">
-                                <FaLinkedin size={18} />
-                            </Button>
-                        </div>
+    return (
+        <Navbar expand="lg" className="py-2 sticky-top bun-navbar">
+            <Container>
+                <Navbar.Brand href="#home" className="fs-4">
+                    <span className="brand-prompt">&gt;_</span>
+                    <span>
+                        NicoVal<span className="text-accent-pink">.dev</span>
+                    </span>
+                </Navbar.Brand>
+
+                <div className="d-flex align-items-center gap-2 d-lg-none ms-auto me-2">
+                    <button
+                        type="button"
+                        onClick={toggleLang}
+                        className="control-pill-btn"
+                        title={t.nav.langLabel}
+                        aria-label={t.nav.langLabel}
+                    >
+                        <FaGlobe size={13} className="text-accent-pink" />
+                        <span>{lang.toUpperCase()}</span>
+                    </button>
+                    <button
+                        type="button"
+                        onClick={toggleTheme}
+                        className="control-pill-btn"
+                        title={theme === 'dark' ? t.nav.themeLight : t.nav.themeDark}
+                        aria-label={theme === 'dark' ? t.nav.themeLight : t.nav.themeDark}
+                    >
+                        {theme === 'dark' ? (
+                            <FaSun size={14} className="text-accent-amber" />
+                        ) : (
+                            <FaMoon size={13} className="text-accent-pink" />
+                        )}
+                    </button>
+                </div>
+
+                <Navbar.Toggle aria-controls="bun-navbar-nav" />
+
+                <Navbar.Collapse id="bun-navbar-nav">
+                    <Nav className="mx-auto align-items-lg-center gap-lg-1 py-2 py-lg-0">
+                        <Nav.Link href="#home">{t.nav.home}</Nav.Link>
+                        <Nav.Link href="#about">{t.nav.about}</Nav.Link>
+                        <Nav.Link href="#stack">{t.nav.stack}</Nav.Link>
+                        <Nav.Link href="#certifications">{t.nav.certifications}</Nav.Link>
+                        <Nav.Link href="#projects">{t.nav.projects}</Nav.Link>
+                        <Nav.Link href="#contact">{t.nav.contact}</Nav.Link>
                     </Nav>
+
+                    <div className="d-flex flex-wrap align-items-center gap-2 pt-2 pt-lg-0">
+                        <button
+                            type="button"
+                            onClick={toggleLang}
+                            className="control-pill-btn d-none d-lg-inline-flex"
+                            title={t.nav.langLabel}
+                            aria-label={t.nav.langLabel}
+                        >
+                            <FaGlobe size={13} className="text-accent-pink" />
+                            <span>{lang === 'es' ? 'ES → EN' : 'EN → ES'}</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={toggleTheme}
+                            className="control-pill-btn d-none d-lg-inline-flex"
+                            title={theme === 'dark' ? t.nav.themeLight : t.nav.themeDark}
+                            aria-label={theme === 'dark' ? t.nav.themeLight : t.nav.themeDark}
+                        >
+                            {theme === 'dark' ? (
+                                <>
+                                    <FaSun size={14} className="text-accent-amber" />
+                                    <span>Light</span>
+                                </>
+                            ) : (
+                                <>
+                                    <FaMoon size={13} className="text-accent-pink" />
+                                    <span>Dark</span>
+                                </>
+                            )}
+                        </button>
+
+                        <a
+                            href="/CV_Nicolas_Valenzuela.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="control-pill-btn text-accent-pink"
+                        >
+                            <FaFilePdf size={13} />
+                            <span>CV</span>
+                        </a>
+
+                        <a
+                            href="https://github.com/NickoValenz"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="icon-circle-btn"
+                            aria-label="GitHub"
+                        >
+                            <FaGithub size={17} />
+                        </a>
+
+                        <a
+                            href="https://www.linkedin.com/in/nicolas-v-997347245?trk=contact-info"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="icon-circle-btn"
+                            aria-label="LinkedIn"
+                        >
+                            <FaLinkedin size={17} />
+                        </a>
+                    </div>
                 </Navbar.Collapse>
             </Container>
         </Navbar>
