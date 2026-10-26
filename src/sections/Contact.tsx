@@ -32,147 +32,129 @@ export function Contact() {
     return (
         <section id="contact" className="py-5 bun-section-secondary">
             <Container className="py-4">
-                <Row className="justify-content-center text-center mb-5">
-                    <Col lg={8}>
-                        <span className="section-eyebrow">{t.contact.tag}</span>
-                        <h2 className="display-5 fw-bolder mb-3">
-                            {t.contact.title}{' '}
-                            <span className="text-bun-gradient">{t.contact.titleHighlight}</span>
+                <Row className="justify-content-center mb-5">
+                    <Col lg={10}>
+                        <h2 className="display-6 fw-bolder mb-2 text-theme-primary">
+                            {t.contact.title}
                         </h2>
-                        <p className="lead text-theme-secondary mb-0">
+                        <p className="text-theme-secondary mb-0">
                             {t.contact.subtitle}
                         </p>
                     </Col>
                 </Row>
 
-                <Row className="justify-content-center g-4">
-                    <Col lg={4}>
-                        <div className="d-flex flex-column gap-3 h-100">
-                            <a
-                                href="mailto:nickolasnavc@gmail.com"
-                                className="bun-card bun-card-interactive p-3 d-flex align-items-center gap-3"
-                            >
-                                <div
-                                    className="p-3 rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0"
-                                    style={{ backgroundColor: 'var(--accent-pink-soft)', color: 'var(--accent-pink)' }}
-                                >
-                                    <FaEnvelope size={18} />
-                                </div>
-                                <div className="text-truncate">
-                                    <h5 className="h6 mb-1 fw-bold text-theme-primary">{t.contact.emailLabel}</h5>
-                                    <p className="mb-0 font-mono small text-theme-secondary text-truncate">
-                                        nickolasnavc@gmail.com
-                                    </p>
-                                </div>
-                            </a>
+                <Row className="justify-content-center">
+                    <Col lg={10}>
+                        <Row className="g-4">
+                            <Col lg={5}>
+                                <div className="d-flex flex-column gap-3 h-100">
+                                    <a
+                                        href="mailto:nickolasnavc@gmail.com"
+                                        className="bun-card bun-card-interactive p-3 d-flex align-items-center gap-3"
+                                    >
+                                        <FaEnvelope size={17} className="text-accent-pink flex-shrink-0 ms-1" />
+                                        <div className="text-truncate">
+                                            <span className="small text-theme-muted d-block">{t.contact.emailLabel}</span>
+                                            <span className="font-mono small text-theme-primary text-truncate d-block">
+                                                nickolasnavc@gmail.com
+                                            </span>
+                                        </div>
+                                    </a>
 
-                            <a
-                                href="https://wa.me/56957136150"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="bun-card bun-card-interactive p-3 d-flex align-items-center gap-3"
-                            >
-                                <div
-                                    className="p-3 rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0"
-                                    style={{ backgroundColor: 'var(--accent-teal-soft)', color: 'var(--accent-teal)' }}
-                                >
-                                    <FaWhatsapp size={20} />
+                                    <a
+                                        href="https://wa.me/56957136150"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="bun-card bun-card-interactive p-3 d-flex align-items-center gap-3"
+                                    >
+                                        <FaWhatsapp size={19} className="text-accent-teal flex-shrink-0 ms-1" />
+                                        <div>
+                                            <span className="small text-theme-muted d-block">{t.contact.whatsappLabel}</span>
+                                            <span className="font-mono small text-theme-primary">+56 9 5713 6150</span>
+                                        </div>
+                                    </a>
+
+                                    <a
+                                        href="tel:+56940204244"
+                                        className="bun-card bun-card-interactive p-3 d-flex align-items-center gap-3"
+                                    >
+                                        <FaPhone size={16} className="text-theme-secondary flex-shrink-0 ms-1" />
+                                        <div>
+                                            <span className="small text-theme-muted d-block">{t.contact.phoneLabel}</span>
+                                            <span className="font-mono small text-theme-primary">+56 9 4020 4244</span>
+                                        </div>
+                                    </a>
+
+                                    <div className="bun-card p-3 d-flex align-items-center gap-3">
+                                        <FaMapMarkerAlt size={17} className="text-theme-secondary flex-shrink-0 ms-1" />
+                                        <div>
+                                            <span className="small text-theme-muted d-block">{t.contact.locationLabel}</span>
+                                            <span className="font-mono small text-theme-primary">{t.contact.locationValue}</span>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h5 className="h6 mb-1 fw-bold text-theme-primary">{t.contact.whatsappLabel}</h5>
-                                    <p className="mb-0 font-mono small text-theme-secondary">+56 9 5713 6150</p>
+                            </Col>
+
+                            <Col lg={7}>
+                                <div className="bun-card h-100 p-4">
+                                    <h3 className="h5 fw-bold mb-4 text-theme-primary">
+                                        {t.contact.formTitle}
+                                    </h3>
+
+                                    <Form onSubmit={handleSubmit}>
+                                        <Form.Group className="mb-3">
+                                            <Form.Label className="small fw-semibold text-theme-secondary">
+                                                {t.contact.nameLabel}
+                                            </Form.Label>
+                                            <Form.Control
+                                                type="text"
+                                                name="name"
+                                                value={formData.name}
+                                                onChange={handleChange}
+                                                placeholder={t.contact.namePlaceholder}
+                                                className="bun-input"
+                                                required
+                                            />
+                                        </Form.Group>
+
+                                        <Form.Group className="mb-3">
+                                            <Form.Label className="small fw-semibold text-theme-secondary">
+                                                {t.contact.emailInputLabel}
+                                            </Form.Label>
+                                            <Form.Control
+                                                type="email"
+                                                name="email"
+                                                value={formData.email}
+                                                onChange={handleChange}
+                                                placeholder={t.contact.emailPlaceholder}
+                                                className="bun-input"
+                                            />
+                                        </Form.Group>
+
+                                        <Form.Group className="mb-4">
+                                            <Form.Label className="small fw-semibold text-theme-secondary">
+                                                {t.contact.messageLabel}
+                                            </Form.Label>
+                                            <Form.Control
+                                                as="textarea"
+                                                rows={4}
+                                                name="message"
+                                                value={formData.message}
+                                                onChange={handleChange}
+                                                placeholder={t.contact.messagePlaceholder}
+                                                className="bun-input"
+                                                required
+                                            />
+                                        </Form.Group>
+
+                                        <button type="submit" className="btn-bun-pink w-100 py-2">
+                                            <FaWhatsapp size={19} />
+                                            <span>{t.contact.submitBtn}</span>
+                                        </button>
+                                    </Form>
                                 </div>
-                            </a>
-
-                            <a
-                                href="tel:+56940204244"
-                                className="bun-card bun-card-interactive p-3 d-flex align-items-center gap-3"
-                            >
-                                <div
-                                    className="p-3 rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0"
-                                    style={{ backgroundColor: 'var(--accent-amber-soft)', color: 'var(--accent-amber)' }}
-                                >
-                                    <FaPhone size={18} />
-                                </div>
-                                <div>
-                                    <h5 className="h6 mb-1 fw-bold text-theme-primary">{t.contact.phoneLabel}</h5>
-                                    <p className="mb-0 font-mono small text-theme-secondary">+56 9 4020 4244</p>
-                                </div>
-                            </a>
-
-                            <div className="bun-card p-3 d-flex align-items-center gap-3">
-                                <div
-                                    className="p-3 rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0"
-                                    style={{ backgroundColor: 'var(--accent-purple-soft)', color: 'var(--accent-purple)' }}
-                                >
-                                    <FaMapMarkerAlt size={18} />
-                                </div>
-                                <div>
-                                    <h5 className="h6 mb-1 fw-bold text-theme-primary">{t.contact.locationLabel}</h5>
-                                    <p className="mb-0 font-mono small text-theme-secondary">{t.contact.locationValue}</p>
-                                </div>
-                            </div>
-                        </div>
-                    </Col>
-
-                    <Col lg={6}>
-                        <div className="bun-card h-100 p-4">
-                            <h3 className="h5 fw-bold mb-4 text-theme-primary">
-                                {t.contact.formTitle}
-                            </h3>
-
-                            <Form onSubmit={handleSubmit}>
-                                <Form.Group className="mb-3">
-                                    <Form.Label className="small fw-semibold text-theme-secondary">
-                                        {t.contact.nameLabel}
-                                    </Form.Label>
-                                    <Form.Control
-                                        type="text"
-                                        name="name"
-                                        value={formData.name}
-                                        onChange={handleChange}
-                                        placeholder={t.contact.namePlaceholder}
-                                        className="bun-input"
-                                        required
-                                    />
-                                </Form.Group>
-
-                                <Form.Group className="mb-3">
-                                    <Form.Label className="small fw-semibold text-theme-secondary">
-                                        {t.contact.emailInputLabel}
-                                    </Form.Label>
-                                    <Form.Control
-                                        type="email"
-                                        name="email"
-                                        value={formData.email}
-                                        onChange={handleChange}
-                                        placeholder={t.contact.emailPlaceholder}
-                                        className="bun-input"
-                                    />
-                                </Form.Group>
-
-                                <Form.Group className="mb-4">
-                                    <Form.Label className="small fw-semibold text-theme-secondary">
-                                        {t.contact.messageLabel}
-                                    </Form.Label>
-                                    <Form.Control
-                                        as="textarea"
-                                        rows={4}
-                                        name="message"
-                                        value={formData.message}
-                                        onChange={handleChange}
-                                        placeholder={t.contact.messagePlaceholder}
-                                        className="bun-input"
-                                        required
-                                    />
-                                </Form.Group>
-
-                                <button type="submit" className="btn-bun-pink w-100 py-3">
-                                    <FaWhatsapp size={20} />
-                                    <span>{t.contact.submitBtn}</span>
-                                </button>
-                            </Form>
-                        </div>
+                            </Col>
+                        </Row>
                     </Col>
                 </Row>
             </Container>

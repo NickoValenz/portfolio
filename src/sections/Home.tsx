@@ -1,5 +1,5 @@
 import { Container, Row, Col, Image } from 'react-bootstrap';
-import { FaArrowRight, FaCertificate, FaFileDownload } from 'react-icons/fa';
+import { FaArrowRight, FaFileDownload } from 'react-icons/fa';
 import avatarImg from '../assets/avatar_user.jpg';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -8,38 +8,27 @@ export function Home() {
 
     return (
         <section id="home" className="min-vh-100 d-flex align-items-center py-5 bun-section-primary">
-            <div className="hero-radial-glow" />
-
-            <Container className="position-relative" style={{ zIndex: 1 }}>
+            <Container>
                 <Row className="align-items-center justify-content-between g-5 py-4">
                     <Col lg={7}>
-                        <div className="mb-4">
-                            <span className="status-pill">
-                                <span className="status-dot" />
-                                <span>{t.hero.status}</span>
-                            </span>
-                        </div>
+                        <p className="font-mono small text-accent-pink fw-semibold mb-2">
+                            {t.hero.role}
+                        </p>
 
-                        <h1 className="display-4 fw-bolder mb-2">
-                            {t.hero.greeting}{' '}
-                            <span className="text-bun-gradient">{t.hero.name}</span>
+                        <h1 className="display-4 fw-bolder mb-4 text-theme-primary">
+                            {t.hero.name}
                         </h1>
 
-                        <h2 className="h3 fw-semibold text-theme-secondary mb-4">
-                            {t.hero.role}
-                        </h2>
-
-                        <p className="lead text-theme-secondary mb-5" style={{ maxWidth: '580px' }}>
+                        <p className="lead text-theme-secondary mb-5" style={{ maxWidth: '580px', lineHeight: 1.7 }}>
                             {t.hero.subtitle}
                         </p>
 
                         <div className="d-flex flex-wrap gap-3">
                             <a href="#projects" className="btn-bun-pink">
                                 <span>{t.hero.ctaProjects}</span>
-                                <FaArrowRight size={14} />
+                                <FaArrowRight size={13} />
                             </a>
                             <a href="#certifications" className="btn-bun-primary">
-                                <FaCertificate size={15} />
                                 <span>{t.hero.ctaCerts}</span>
                             </a>
                             <a
@@ -56,8 +45,8 @@ export function Home() {
 
                     <Col lg={5} className="text-center">
                         <div
-                            className="bun-card p-3 d-inline-block mx-auto"
-                            style={{ maxWidth: '400px', width: '100%' }}
+                            className="bun-card p-2 d-inline-block mx-auto"
+                            style={{ maxWidth: '390px', width: '100%' }}
                         >
                             <Image
                                 src={avatarImg}

@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Container, Row, Col, Modal } from 'react-bootstrap';
 import {
     FaGithub,
-    FaExternalLinkAlt,
     FaPlay,
     FaReact,
     FaBootstrap,
@@ -12,8 +11,7 @@ import {
     FaMicrochip,
     FaPython,
     FaDatabase,
-    FaLinux,
-    FaTools
+    FaLinux
 } from 'react-icons/fa';
 import {
     SiTypescript,
@@ -83,107 +81,83 @@ export function Projects() {
         <section id="projects" className="py-5 bun-section-primary">
             <Container className="py-4">
                 <Row className="justify-content-center mb-5">
-                    <Col lg={8} className="text-center">
-                        <span className="section-eyebrow">{t.projects.tag}</span>
-                        <h2 className="display-5 fw-bolder mb-3">
-                            {t.projects.title}{' '}
-                            <span className="text-bun-gradient">{t.projects.titleHighlight}</span>
+                    <Col lg={10}>
+                        <h2 className="display-6 fw-bolder mb-2 text-theme-primary">
+                            {t.projects.title}
                         </h2>
-                        <p className="lead text-theme-secondary mb-0">
+                        <p className="text-theme-secondary mb-0">
                             {t.projects.subtitle}
                         </p>
                     </Col>
                 </Row>
 
-                <Row className="g-4">
-                    {t.projects.items.map((project, idx) => (
-                        <Col lg={4} md={6} key={idx}>
-                            <div className="bun-card h-100 d-flex flex-column">
-                                <div className="project-thumb-wrapper">
-                                    <img
-                                        src={project.img}
-                                        alt={project.title}
-                                        className="project-img"
-                                    />
-                                    {project.inProgress && (
-                                        <span
-                                            className="bun-tag bun-tag-pink position-absolute"
-                                            style={{
-                                                top: '12px',
-                                                right: '12px',
-                                                backdropFilter: 'blur(8px)',
-                                                backgroundColor: 'rgba(13, 10, 12, 0.85)'
-                                            }}
-                                        >
-                                            <FaTools size={11} />
-                                            <span>{t.projects.inProgressBadge}</span>
-                                        </span>
-                                    )}
-                                </div>
+                <Row className="justify-content-center">
+                    <Col lg={10}>
+                        <Row className="g-4">
+                            {t.projects.items.map((project, idx) => (
+                                <Col md={6} key={idx}>
+                                    <div className="bun-card h-100 p-4 d-flex flex-column justify-content-between">
+                                        <div>
+                                            <div className="d-flex align-items-start justify-content-between gap-2 mb-2">
+                                                <h3 className="h5 fw-bold mb-0 text-theme-primary">
+                                                    {project.title}
+                                                </h3>
+                                                {project.inProgress && (
+                                                    <span className="bun-tag bun-tag-pink flex-shrink-0 py-1 px-2" style={{ fontSize: '0.72rem' }}>
+                                                        {t.projects.inProgressBadge}
+                                                    </span>
+                                                )}
+                                            </div>
 
-                                <div className="p-4 d-flex flex-column flex-grow-1 justify-content-between">
-                                    <div>
-                                        <h3 className="h5 fw-bold mb-2 text-theme-primary">
-                                            {project.title}
-                                        </h3>
-                                        <p className="text-theme-secondary small mb-3">
-                                            {project.desc}
-                                        </p>
+                                            <p className="text-theme-secondary small mb-3" style={{ lineHeight: 1.65 }}>
+                                                {project.desc}
+                                            </p>
 
-                                        <div className="d-flex flex-wrap gap-2 mb-4">
-                                            {project.tags.map((tag, i) => (
-                                                <span
-                                                    key={i}
-                                                    className={`bun-tag ${
-                                                        tag === 'Firebase' ? 'bun-tag-amber' : ''
-                                                    }`}
-                                                >
-                                                    {getTechIcon(tag)}
-                                                    <span>{tag}</span>
-                                                </span>
-                                            ))}
+                                            <div className="d-flex flex-wrap gap-2 mb-4">
+                                                {project.tags.map((tag, i) => (
+                                                    <span
+                                                        key={i}
+                                                        className={`bun-tag ${
+                                                            tag === 'Firebase' ? 'bun-tag-amber' : ''
+                                                        }`}
+                                                    >
+                                                        {getTechIcon(tag)}
+                                                        <span>{tag}</span>
+                                                    </span>
+                                                ))}
+                                            </div>
                                         </div>
-                                    </div>
 
-                                    <div
-                                        className="pt-3 border-top d-flex align-items-center justify-content-between gap-2"
-                                        style={{ borderColor: 'var(--border-color)' }}
-                                    >
-                                        <a
-                                            href={project.github}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="control-pill-btn"
+                                        <div
+                                            className="pt-3 border-top d-flex align-items-center gap-2"
+                                            style={{ borderColor: 'var(--border-color)' }}
                                         >
-                                            <FaGithub size={14} />
-                                            <span>{t.projects.viewCode}</span>
-                                        </a>
-
-                                        {project.video ? (
-                                            <button
-                                                type="button"
-                                                onClick={() => handleShowVideo(project.video!)}
-                                                className="control-pill-btn text-accent-pink"
-                                            >
-                                                <FaPlay size={11} />
-                                                <span>{t.projects.viewDemo}</span>
-                                            </button>
-                                        ) : (
                                             <a
-                                                href={project.link}
+                                                href={project.github}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="control-pill-btn"
                                             >
-                                                <span>{t.projects.viewProject}</span>
-                                                <FaExternalLinkAlt size={11} />
+                                                <FaGithub size={14} />
+                                                <span>{t.projects.viewCode}</span>
                                             </a>
-                                        )}
+
+                                            {project.video && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleShowVideo(project.video!)}
+                                                    className="control-pill-btn text-accent-pink"
+                                                >
+                                                    <FaPlay size={11} />
+                                                    <span>{t.projects.viewDemo}</span>
+                                                </button>
+                                            )}
+                                        </div>
                                     </div>
-                                </div>
-                            </div>
-                        </Col>
-                    ))}
+                                </Col>
+                            ))}
+                        </Row>
+                    </Col>
                 </Row>
 
                 <Modal

@@ -27,31 +27,31 @@ export function TechStack() {
         {
             title: t.stack.categories.frontend,
             items: [
-                { name: 'React', icon: <FaReact size={18} />, isHigh: true },
-                { name: 'TypeScript', icon: <SiTypescript size={17} />, isHigh: true },
-                { name: 'Bootstrap', icon: <FaBootstrap size={18} />, isHigh: false }
+                { name: 'React', icon: <FaReact size={17} />, isHigh: true },
+                { name: 'TypeScript', icon: <SiTypescript size={16} />, isHigh: true },
+                { name: 'Bootstrap', icon: <FaBootstrap size={17} />, isHigh: false }
             ]
         },
         {
             title: t.stack.categories.backend,
             items: [
-                { name: 'Firebase', icon: <SiFirebase size={18} />, isHigh: false, isPreferred: true },
-                { name: 'Google Cloud (GCP)', icon: <SiGooglecloud size={18} />, isHigh: false, isPreferred: true },
-                { name: 'Python', icon: <FaPython size={18} />, isHigh: false },
-                { name: 'Django', icon: <SiDjango size={17} />, isHigh: false },
-                { name: 'Supabase', icon: <SiSupabase size={17} />, isHigh: false },
-                { name: 'MySQL', icon: <SiMysql size={19} />, isHigh: false },
-                { name: 'Node.js', icon: <FaNodeJs size={18} />, isHigh: false }
+                { name: 'Firebase', icon: <SiFirebase size={17} />, isHigh: false, isPreferred: true },
+                { name: 'Google Cloud (GCP)', icon: <SiGooglecloud size={17} />, isHigh: false, isPreferred: true },
+                { name: 'Python', icon: <FaPython size={17} />, isHigh: false },
+                { name: 'Django', icon: <SiDjango size={16} />, isHigh: false },
+                { name: 'Supabase', icon: <SiSupabase size={16} />, isHigh: false },
+                { name: 'MySQL', icon: <SiMysql size={18} />, isHigh: false },
+                { name: 'Node.js', icon: <FaNodeJs size={17} />, isHigh: false }
             ]
         },
         {
             title: t.stack.categories.systems,
             items: [
-                { name: 'Linux', icon: <FaLinux size={18} />, isHigh: false },
-                { name: 'Hardware & GPUs', icon: <FaMicrochip size={18} />, isHigh: false },
-                { name: 'Kotlin (Android)', icon: <SiKotlin size={16} />, isHigh: false },
-                { name: 'Arduino & IoT', icon: <SiArduino size={18} />, isHigh: false },
-                { name: 'Git & GitHub', icon: <FaGitAlt size={18} />, isHigh: false }
+                { name: 'Linux', icon: <FaLinux size={17} />, isHigh: false },
+                { name: 'Hardware & GPUs', icon: <FaMicrochip size={17} />, isHigh: false },
+                { name: 'Kotlin (Android)', icon: <SiKotlin size={15} />, isHigh: false },
+                { name: 'Arduino & IoT', icon: <SiArduino size={17} />, isHigh: false },
+                { name: 'Git & GitHub', icon: <FaGitAlt size={17} />, isHigh: false }
             ]
         }
     ];
@@ -60,13 +60,11 @@ export function TechStack() {
         <section id="stack" className="py-5 bun-section-primary">
             <Container className="py-4">
                 <Row className="justify-content-center mb-5">
-                    <Col lg={8} className="text-center">
-                        <span className="section-eyebrow">{t.stack.tag}</span>
-                        <h2 className="display-5 fw-bolder mb-3">
-                            {t.stack.title}{' '}
-                            <span className="text-bun-gradient">{t.stack.titleHighlight}</span>
+                    <Col lg={10}>
+                        <h2 className="display-6 fw-bolder mb-2 text-theme-primary">
+                            {t.stack.title}
                         </h2>
-                        <p className="lead text-theme-secondary mb-0">
+                        <p className="text-theme-secondary mb-0">
                             {t.stack.subtitle}
                         </p>
                     </Col>
@@ -79,8 +77,8 @@ export function TechStack() {
                                 <Col md={4} key={gIdx}>
                                     <div className="bun-card h-100 p-4">
                                         <h3
-                                            className="h6 fw-bold text-uppercase font-mono pb-3 mb-3 border-bottom text-theme-secondary"
-                                            style={{ borderColor: 'var(--border-color)', letterSpacing: '0.05em' }}
+                                            className="h6 fw-bold font-mono pb-3 mb-3 border-bottom text-theme-primary"
+                                            style={{ borderColor: 'var(--border-color)' }}
                                         >
                                             {group.title}
                                         </h3>
